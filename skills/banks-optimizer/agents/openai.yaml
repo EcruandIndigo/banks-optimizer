@@ -1,0 +1,4 @@
+interface:
+  display_name: "Banks Optimizer"
+  short_description: "Test improvements with timed research and visual reports"
+  default_prompt: "Use $banks-optimizer on this task. Show the team. Count agents as researchers. Always ask how long to run, confirming any supplied duration before starting."
