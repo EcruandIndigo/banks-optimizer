@@ -1,20 +1,29 @@
 # Banks Optimizer
 
-Banks Optimizer is a Codex skill for testing improvements to a specific task under a time limit. It shows a team map before dispatch, asks you to confirm the duration, and compares the original result with each proposed change.
+A Codex skill for timed, multi-agent optimization. Pick a task, define a metric and set a time limit. Review the proposed team, then compare each experiment with the baseline.
 
-## Install
+![Illustrative import report with a proposed query reduction and a rejected cache change](.github/import-example.png)
 
-Download [banks-optimizer-v1.0.0.zip](https://github.com/EcruandIndigo/banks-optimizer/releases/download/v1.0.0/banks-optimizer-v1.0.0.zip) and extract it. Put the extracted `banks-optimizer` directory under `~/.codex/skills/`. If you have a previous version, move it to a backup outside the skills folder first. To roll back, restore that backup in its place.
+This example uses invented data. A batched lookup reduces the query count in the example. The cache experiment takes longer, so the report marks it rejected. Each row has its own scale.
 
-From a checkout you can also run these commands from the repository root. The copy stops if that destination already exists.
+**Requirements** · Codex with child-agent support, Python 3.10+ and Pillow 9.1+ for charts. A four-researcher review typically uses 15–17 delegates overall. Check the team budget before approving a run.
+
+## Install in a Codex project
+
+From the project root, use Node.js and the [skills CLI](https://github.com/vercel-labs/skills). The first command lists the available skill. The second installs it in this project.
 
 ```sh
-mkdir -p "$HOME/.codex/skills"
-dest="$HOME/.codex/skills/banks-optimizer"
-test ! -e "$dest" && test ! -L "$dest" && cp -R skills/banks-optimizer "$dest"
+npx skills add EcruandIndigo/banks-optimizer --list
+npx skills add EcruandIndigo/banks-optimizer -a codex --skill banks-optimizer
 ```
 
-Start a new Codex session with native child-agent support. Use Python 3.10 or later with Pillow 9.1 or later and a working system font. The charts try SF, Arial and DejaVu Sans in that order. For an isolated rendering environment, create a virtual environment and install Pillow there.
+Prefer a manual install? [Download the v1.0.0 ZIP](https://github.com/EcruandIndigo/banks-optimizer/releases/download/v1.0.0/banks-optimizer-v1.0.0.zip), extract it and place the `banks-optimizer` folder in `.agents/skills/`. For all projects, use `~/.agents/skills/` instead. Choose one location and back up an existing copy before replacing it.
+
+Start a new Codex session in your project.
+
+## Set up chart rendering
+
+The charts try SF, Arial and DejaVu Sans in that order. To isolate the rendering dependencies, create a virtual environment and install Pillow there.
 
 ```sh
 python3 -m venv .venv
@@ -40,3 +49,7 @@ The final chart distinguishes proposed changes from retained ones. Each row has 
 The tests use local fixtures. They check plan replacement, approval and budget boundaries, input validation, page cleanup, font fallback and chart rendering. They do not dispatch real agents.
 
 [Skill and source credits](skills/banks-optimizer/SKILL.md) · [Helper commands](skills/banks-optimizer/references/charts.md) · [Review protocol](skills/banks-optimizer/references/review.md)
+
+---
+
+**Related tools** · [Maximum Effort](https://github.com/EcruandIndigo/maximum-effort) · [Dr. Codex](https://github.com/EcruandIndigo/dr-codex) · [All six projects](https://github.com/EcruandIndigo#readme)
